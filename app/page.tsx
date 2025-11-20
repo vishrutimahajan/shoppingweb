@@ -16,8 +16,8 @@ export default function Home() {
   const [openCart, setOpenCart] = useState(false);
 
   useEffect(() => {
-    axios
-      .get("http://localhost:5000/api/products")
+           axios.get(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/products`)
+
       .then((res) => setProducts(res.data))
       .catch((err) => console.log(err));
   }, []);
